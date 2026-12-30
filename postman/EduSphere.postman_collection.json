@@ -1,0 +1,13 @@
+{
+  "info": {"name":"EduSphere Student Management API","description":"CRUD and health-check tests for EduSphere","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:5000"},{"key":"studentId","value":"1"}],
+  "item":[
+    {"name":"Health check","request":{"method":"GET","url":"{{baseUrl}}/api/health"}},
+    {"name":"Create student","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"student_code\": \"ES2026999\",\n  \"full_name\": \"Test Student\",\n  \"email\": \"test.student@example.com\",\n  \"phone\": \"9876543210\",\n  \"department\": \"Computer Science\",\n  \"course\": \"B.E. Computer Science\",\n  \"year_level\": 2,\n  \"status\": \"Active\"\n}"},"url":"{{baseUrl}}/api/students"}},
+    {"name":"Get all students","request":{"method":"GET","url":"{{baseUrl}}/api/students?limit=100"}},
+    {"name":"Get student by ID","request":{"method":"GET","url":"{{baseUrl}}/api/students/{{studentId}}"}},
+    {"name":"Update student","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"status\": \"Inactive\",\n  \"year_level\": 3\n}"},"url":"{{baseUrl}}/api/students/{{studentId}}"}},
+    {"name":"Dashboard statistics","request":{"method":"GET","url":"{{baseUrl}}/api/students/stats"}},
+    {"name":"Delete student","request":{"method":"DELETE","url":"{{baseUrl}}/api/students/{{studentId}}"}}
+  ]
+}

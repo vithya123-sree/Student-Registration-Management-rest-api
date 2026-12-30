@@ -1,0 +1,11 @@
+{
+  "name": "edusphere-student-management",
+  "version": "1.0.0",
+  "description": "A responsive student management dashboard with Node.js, Express and MySQL REST APIs.",
+  "main": "src/server.js",
+  "scripts": {"start": "node src/server.js", "dev": "nodemon src/server.js"},
+  "keywords": ["student-management", "express", "mysql", "rest-api"],
+  "license": "MIT",
+  "dependencies": {"cors": "^2.8.5", "dotenv": "^16.4.7", "express": "^4.21.2", "mysql2": "^3.12.0"},
+  "devDependencies": {"nodemon": "^3.1.9"}
+}

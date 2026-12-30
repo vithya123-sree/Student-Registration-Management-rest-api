@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EduSphere student management dashboard"><title>EduSphere | Student Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">E</span><span>edu<span class="brand-light">sphere</span><small>STUDENT WORKSPACE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+    <button class="nav-item" data-view="students"><span class="nav-icon">♙</span> Students <span class="nav-count" id="navCount">0</span></button>
+    <div class="nav-label second">MANAGE</div>
+    <button class="nav-item" id="exportNav"><span class="nav-icon">⇩</span> Export records</button>
+    <div class="sidebar-bottom"><div class="help-card"><div class="help-spark">✦</div><b>Need a hand?</b><p>Explore the project guide and API documentation.</p><a href="/README.md" target="_blank">View guide ↗</a></div><div class="profile-mini"><div class="mini-avatar">AD</div><div><b>Admin Workspace</b><small>Administrator</small></div><span class="online-dot"></span></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="crumbTitle">Overview</b></div><div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-button" title="Refresh" id="refreshBtn">↻</button><div class="top-avatar">AD</div></div></header>
+    <section class="page-wrap">
+      <div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS, IN CONTROL</div><h1 id="pageTitle">Good morning, Admin <span>✦</span></h1><p class="subheading" id="pageSubtitle">Here’s what’s happening across your student community.</p></div><button class="primary-btn" id="addStudentBtn"><span>＋</span> Add new student</button></div>
+      <section class="stats-grid" id="statsGrid">
+        <article class="stat-card total-card"><div class="stat-top"><span>Total students</span><span class="stat-icon purple">♙</span></div><div class="stat-number" id="totalStat">—</div><div class="stat-foot"><span class="stat-dot purple-dot"></span> Registered in the system</div><div class="stat-decoration">✳</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Active students</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="activeStat">—</div><div class="stat-foot"><span class="stat-dot green-dot"></span> Currently enrolled</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Inactive students</span><span class="stat-icon orange">Ⅱ</span></div><div class="stat-number" id="inactiveStat">—</div><div class="stat-foot"><span class="stat-dot orange-dot"></span> Not currently active</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Graduated</span><span class="stat-icon blue">♛</span></div><div class="stat-number" id="graduatedStat">—</div><div class="stat-foot"><span class="stat-dot blue-dot"></span> Completed their course</div></article>
+      </section>
+      <section class="insight-grid"><article class="panel department-panel"><div class="panel-heading"><div><h2>Department overview</h2><p>Student distribution by department</p></div><span class="heading-icon">◫</span></div><div id="departmentChart" class="department-chart"><div class="empty-state">Loading department data…</div></div></article><article class="panel spotlight-panel"><div class="spotlight-orb">✦</div><div class="spotlight-content"><span class="spotlight-tag">EDUSPHERE INSIGHT</span><h2>Every student.<br>One clear picture.</h2><p>Keep student records organised, updated and easy to access from one workspace.</p><button id="spotlightBtn" class="spotlight-link">Explore student directory <span>→</span></button></div><div class="spotlight-lines"></div></article></section>
+      <section class="panel directory-panel" id="directoryPanel"><div class="directory-heading"><div><div class="section-kicker">CAMPUS DIRECTORY</div><h2>Student records <span class="record-count" id="recordCount">0 records</span></h2><p>Manage your student information in one place.</p></div><button class="outline-btn" id="exportBtn">⇩ <span>Export CSV</span></button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name, ID, email or department…"></div><select id="statusFilter"><option value="">All statuses</option><option>Active</option><option>Inactive</option><option>Graduated</option></select><select id="departmentFilter"><option value="">All departments</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>DEPARTMENT / COURSE</th><th>YEAR</th><th>STATUS</th><th class="action-head">ACTIONS</th></tr></thead><tbody id="studentRows"><tr><td colspan="6" class="empty-state">Connecting to database…</td></tr></tbody></table></div><div class="table-footer"><span id="showingText">Showing students</span><button class="text-btn" id="clearFilters">Clear filters ↗</button></div>
+      </section>
+      <footer class="footer"><span>© 2026 EduSphere Workspace</span><span>Designed for better campus management <b>✦</b></span></footer>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="studentModal" aria-hidden="true"><div class="modal"><div class="modal-head"><div><div class="section-kicker" id="modalKicker">NEW RECORD</div><h2 id="modalTitle">Add a student</h2><p>Fill in the details to create a student profile.</p></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div><form id="studentForm"><input type="hidden" id="studentId"><div class="form-grid"><label>Student ID <input id="studentCode" required maxlength="20" placeholder="ES2026010"></label><label>Full name <input id="fullName" required maxlength="100" placeholder="Student full name"></label><label>Email address <input id="email" type="email" required placeholder="student@example.com"></label><label>Phone number <input id="phone" maxlength="20" placeholder="10-digit mobile number"></label><label>Department <select id="department" required><option value="">Choose department</option><option>Computer Science</option><option>Artificial Intelligence</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Electrical</option></select></label><label>Course <input id="course" required placeholder="B.E. Computer Science"></label><label>Year of study <select id="yearLevel" required><option value="">Select year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option></select></label><label>Student status <select id="studentStatus"><option>Active</option><option>Inactive</option><option>Graduated</option></select></label></div><div class="form-error" id="formError"></div><div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveBtn">Save student <span>→</span></button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
